@@ -40,7 +40,7 @@ const ME = {
 const PROJECTS = [
   { t:"Uppertale", k:"Game", tags:["Game","Remake"],
     d:"Game bertema Undertale yang saya bangun ulang dari awal, saat ini berisi pertarungan melawan Undyne the Undying.",
-    img:"assets/img/uppertale.png",
+    img:"assets/img/Uppertale.png",
     long:"Uppertale adalah proyek remake Undertale yang saya bangun ulang dari nol sebagai latihan membuat game. Versi saat ini berfokus pada satu pertarungan boss, yaitu Undyne the Undying, dengan sistem pertarungan ala Undertale: menghindari serangan di dalam kotak, memilih aksi, dan membaca pola serangan musuh. Pertarungan ini saya jadikan fondasi untuk menguji mekanik inti sebelum menambah musuh, dialog, dan alur cerita yang lebih lengkap.",
     links:[{l:"Mainkan game",u:"https://fgsstudio.itch.io/uppertale"},{l:"Kode di GitHub",u:"https://github.com/FarrelAF/Uppertale"},{l:"Video gameplay",u:"https://youtu.be/s-GdxjPJRm0"}] },
 
