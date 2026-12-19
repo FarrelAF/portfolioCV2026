@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Portofolio | Mahasiswa Teknik, Universitas Diponegoro</title>
+<meta name="description" content="Portofolio mahasiswa Teknik Universitas Diponegoro: proyek digital, prestasi lomba, dan kegiatan di bidang teknologi, karya ilmiah, dan energi terbarukan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portofolio | Mahasiswa Universitas Diponegoro">
+<meta property="og:description" content="Proyek digital, prestasi lomba, dan kegiatan di bidang teknologi dan inovasi berbasis sains.">
+<meta name="theme-color" content="#1E56F0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="sticky z-50 border-b line site-header">
+  <div class="wrap flex items-center justify-between h-14">
+    <a href="#top" class="font-bold tracking-tight" id="brand"></a>
+    <nav class="nav hidden md:flex gap-6" aria-label="Navigasi utama">
+      <a href="#proyek">Proyek</a><a href="#prestasi">Prestasi</a><a href="#kegiatan">Kegiatan</a><a href="#bidang">Bidang</a><a href="#kontak">Kontak</a>
+    </nav>
+    <a href="#kontak" class="btn fill !py-1.5 !text-sm">Hubungi saya</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="wrap pt-14 md:pt-20 pb-6 grid md:grid-cols-[1.5fr_1fr] gap-12 items-center">
+  <div>
+    <p id="hero-meta" class="mono text-sm mute mb-6"></p>
+    <h1 id="name" class="font-black tracking-tighter leading-[.95] hero-name"></h1>
+    <p id="hero-tagline" class="mt-6 max-w-xl text-lg md:text-xl" style="line-height:1.5"></p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#proyek" class="btn fill">Lihat proyek</a>
+      <a href="#prestasi" class="btn">Prestasi lomba</a>
+    </div>
+  </div>
+  <div class="photo-wrap"><div class="photo" id="photo"></div></div>
+</section>
+
+<!-- Visualisasi sinyal -->
+<section class="mt-6" aria-label="Visualisasi sinyal interaktif">
+  <canvas id="sig" class="block w-full" style="height:200px" role="img" aria-label="Gelombang sinyal yang berubah warna dari biru ke oranye mengikuti amplitudo"></canvas>
+  <div class="wrap flex justify-between mono text-xs mute pt-2">
+    <span>sinyal rendah</span><span>gerakkan kursor atau jari di atas gelombang</span><span>sinyal tinggi</span>
+  </div>
+</section>
+
+<!-- Statistik -->
+<div class="wrap mt-12"><div id="stats" class="grid grid-cols-2 md:grid-cols-4 border-y line"></div></div>
+
+<!-- ================= TENTANG ================= -->
+<section id="tentang" class="wrap pt-24">
+  <div class="grid md:grid-cols-[1fr_1.4fr] gap-10">
+    <h2 class="h2">Tentang saya</h2>
+    <div>
+      <p id="about-text" class="text-lg max-w-xl" style="line-height:1.65"></p>
+      <div id="skills" class="mt-8 space-y-5"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROYEK ================= -->
+<section id="proyek" class="wrap pt-24">
+  <div class="flex flex-wrap items-end justify-between gap-3 mb-8">
+    <h2 class="h2">Proyek digital</h2>
+    <p class="mute">Klik baris untuk membaca detailnya.</p>
+  </div>
+  <div id="projects"></div>
+</section>
+
+<!-- ================= PRESTASI ================= -->
+<section id="prestasi" class="wrap pt-24">
+  <div class="grid md:grid-cols-[1fr_2fr] gap-10">
+    <div>
+      <h2 class="h2">Prestasi</h2>
+      <p class="mute mt-3 max-w-xs">Finalis dan pemenang dari beberapa lomba karya ilmiah dan teknologi.</p>
+      <div class="flex gap-2 mt-6" role="group" aria-label="Filter prestasi">
+        <button class="tab" data-f="all" aria-pressed="true">Semua</button>
+        <button class="tab" data-f="win" aria-pressed="false">Pemenang</button>
+        <button class="tab" data-f="fin" aria-pressed="false">Finalis</button>
+      </div>
+    </div>
+    <ol id="awards" class="space-y-8"></ol>
+  </div>
+</section>
+
+<!-- ================= KEGIATAN ================= -->
+<section id="kegiatan" class="wrap pt-24">
+  <h2 class="h2 mb-8">Kegiatan</h2>
+  <div id="acts" class="grid md:grid-cols-2 gap-x-12"></div>
+</section>
+
+<!-- ================= BIDANG ================= -->
+<section id="bidang" class="wrap pt-24">
+  <h2 class="h2 mb-8">Bidang yang saya kerjakan</h2>
+  <div id="fields" class="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-l line"></div>
+</section>
+
+<!-- ================= KONTAK ================= -->
+<section id="kontak" class="wrap py-24">
+  <div class="cta p-8 md:p-14">
+    <h2 id="cta-title" class="font-black tracking-tighter leading-none cta-title"></h2>
+    <p id="cta-text" class="mt-4 max-w-lg" style="opacity:.75"></p>
+    <div id="contacts" class="mt-8 flex flex-wrap gap-3"></div>
+  </div>
+  <p class="mono text-xs mute mt-6 flex justify-between">
+    <span id="foot"></span><button id="theme" class="underline">Ganti tema</button>
+  </p>
+</section>
+
+</main>
+
+<!-- ================= MODAL DETAIL ================= -->
+<div id="modal" class="fixed inset-0 z-[70] hidden items-end sm:items-center justify-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div id="m-bg" class="absolute inset-0 modal-bg"></div>
+  <div class="modal-card relative w-full sm:max-w-6xl max-h-[92vh] overflow-auto">
+    <button id="m-close" class="btn !px-3 !py-1 absolute top-3 right-3 z-10" style="background:var(--bg)" aria-label="Tutup detail">Tutup ✕</button>
+    <div class="grid md:grid-cols-[1.1fr_1fr]">
+      <div id="m-photo" class="flex items-center justify-center overflow-hidden m-photo"></div>
+      <div class="p-6 sm:p-12 sm:pt-16">
+        <div id="m-meta" class="flex flex-wrap items-center gap-3"></div>
+        <h3 id="m-title" class="text-3xl md:text-5xl font-bold tracking-tight mt-2"></h3>
+        <p id="m-desc" class="mute mt-3"></p>
+        <button id="m-btn" class="btn fill mt-6" aria-expanded="false" aria-controls="m-more">Cek Lebih Lanjut <span id="m-chev" aria-hidden="true">▾</span></button>
+        <div id="m-more" class="more"><div><div id="m-links" class="grid gap-2 pt-4"></div></div></div>
+      </div>
+    </div>
+    <div class="flex items-center justify-between border-t line px-4 py-3">
+      <button id="m-prev" class="tab" aria-label="Item sebelumnya">← Sebelumnya</button>
+      <span id="m-count" class="mono text-xs mute"></span>
+      <button id="m-next" class="tab" aria-label="Item berikutnya">Berikutnya →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Urutan penting: data dulu, baru logika -->
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/signal.js"></script>
+</body>
+</html>

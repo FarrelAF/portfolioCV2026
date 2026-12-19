@@ -1,0 +1,149 @@
+/* =========================================================
+   STYLE PORTOFOLIO
+   Daftar isi: 1 Variabel & tema · 2 Dasar · 3 Komponen
+               4 Section · 5 Modal · 6 Animasi hover · 7 Motion
+   ========================================================= */
+
+/* ---------- 1. Variabel & tema ---------- */
+:root{
+  --bg:#F2F4F7; --surface:#E8ECF1; --ink:#12161C; --mute:#566070;
+  --line:#CBD2DC; --sig:#1E56F0; --heat:#E8501A;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1117; --surface:#151B24; --ink:#E9EDF3; --mute:#93A0B3;
+    --line:#27303D; --sig:#5B8CFF; --heat:#FF7A45;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1117; --surface:#151B24; --ink:#E9EDF3; --mute:#93A0B3;
+  --line:#27303D; --sig:#5B8CFF; --heat:#FF7A45;
+}
+
+/* ---------- 2. Dasar ---------- */
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem);scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Schibsted Grotesk',system-ui,sans-serif;
+  line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+body::before{ /* menutup area notch di HP */
+  content:""; position:fixed; inset:0 0 auto;
+  height:env(safe-area-inset-top,0px); background:var(--bg); z-index:60;
+}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.mute{color:var(--mute)}
+.line{border-color:var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+.h2{font-size:clamp(1.6rem,3.5vw,2.25rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.hero-name{font-size:clamp(2.6rem,7.5vw,5.4rem)}
+.cta-title{font-size:clamp(2rem,6vw,4rem)}
+
+/* ---------- 3. Komponen ---------- */
+/* Header */
+.site-header{top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.nav a{position:relative;color:var(--mute);font-size:.92rem}
+.nav a:hover{color:var(--ink)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--sig);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav a:hover::after{transform:scaleX(1)}
+
+/* Tombol */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.1rem;
+  border:1px solid var(--ink);font-weight:500;font-size:.95rem;
+  transition:background .15s,color .15s,transform .15s;
+}
+.btn:hover{background:var(--ink);color:var(--bg);transform:translateY(-2px)}
+.btn:active{transform:none}
+.btn.fill{background:var(--sig);border-color:var(--sig);color:#fff}
+.btn.fill:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* Chip & tab */
+.chip{font-size:.78rem;padding:.1rem .55rem;border:1px solid var(--line);color:var(--mute);border-radius:999px;white-space:nowrap;transition:transform .2s,background .2s,border-color .2s}
+.chip:hover{transform:translateY(-2px);background:var(--surface);border-color:var(--ink)}
+.tab{padding:.35rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--mute);transition:border-color .15s,color .15s}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:not([aria-pressed="true"]):hover{border-color:var(--ink);color:var(--ink)}
+
+/* Foto profil */
+.photo-wrap{position:relative;margin:0 12px 14px 0;max-width:380px;justify-self:center;width:100%;perspective:800px}
+.photo-wrap::before{content:"";position:absolute;inset:14px -12px -14px 12px;border:2px solid var(--sig);transition:transform .35s ease}
+.photo-wrap:hover::before{transform:translate(-10px,-10px)}
+.photo{position:relative;aspect-ratio:4/5;background:var(--surface);border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform .2s ease-out}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.photo span{transition:transform .5s ease}
+.photo:hover img{transform:scale(1.07)}
+.photo:hover span{transform:scale(1.08) rotate(-3deg)}
+.badge{position:absolute;left:.75rem;bottom:.75rem;background:var(--bg);border:1px solid var(--line);padding:.35rem .7rem;font-size:.82rem;display:flex;align-items:center;gap:.5rem;transition:transform .25s}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--heat)}
+.photo-wrap:hover .badge{transform:translateY(-4px)}
+
+/* Statistik */
+.stat{padding:1.5rem 1.25rem;border-right:1px solid var(--line);transition:background .2s}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1;transition:color .2s,transform .2s;transform-origin:left}
+.stat:hover{background:var(--surface)}
+.stat:hover b{color:var(--sig);transform:scale(1.06)}
+@media (max-width:767px){
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+
+/* ---------- 4. Section ---------- */
+/* Proyek */
+.proj{border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj>button{transition:background .2s,padding .2s}
+.proj>button:hover{background:var(--surface);padding-left:1rem;padding-right:1rem}
+.ptitle{transition:transform .25s,color .2s}
+.proj>button:hover .ptitle{transform:translateX(8px);color:var(--sig)}
+.chev{transition:transform .25s,color .2s}
+.proj>button:hover .chev{transform:translate(4px,-4px);color:var(--sig)}
+
+/* Timeline prestasi */
+.tl{position:relative;padding-left:1.6rem;border-left:2px solid var(--line)}
+.tl::before{content:"";position:absolute;left:-7px;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--sig);transition:transform .2s,background .2s}
+.tl.win::before{background:var(--heat);border-color:var(--heat)}
+.tl:hover::before{transform:scale(1.5)}
+
+/* Item klik (prestasi & kegiatan) */
+.item{display:block;width:calc(100% + 1.8rem);text-align:left;padding:.7rem .9rem;margin:-.7rem -.9rem;transition:background .15s}
+.item:hover{background:var(--surface)}
+.item h3{transition:color .2s}
+.item:hover h3{color:var(--sig)}
+.hint{display:inline-flex;gap:.4rem;margin-top:.5rem;font-size:.85rem;color:var(--sig);font-weight:500;transition:transform .2s}
+.hint::after{content:"+"}
+.item:hover .hint{transform:translateX(5px)}
+
+/* Bidang */
+#fields>div{transition:background .2s,box-shadow .2s}
+#fields>div:hover{background:var(--surface);box-shadow:inset 0 3px 0 var(--sig)}
+
+/* Kontak */
+.cta{background:var(--ink);color:var(--bg)}
+
+/* ---------- 5. Modal ---------- */
+.modal-bg{background:rgba(8,10,14,.68)}
+.modal-card{background:var(--bg);border:1px solid var(--line);animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.m-photo{min-height:340px;background:var(--surface);border-bottom:1px solid var(--line)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.more.open{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.lnk{display:flex;justify-content:space-between;gap:1rem;width:100%;padding:.65rem .9rem;border:1px solid var(--line);font-size:.95rem;transition:background .15s,border-color .15s,transform .15s}
+.lnk:hover{border-color:var(--sig);background:var(--surface)}
+.lnk:not(.off):hover{transform:translateX(4px)}
+.lnk.off{color:var(--mute);border-style:dashed}
+.lnk.off:hover{background:none;border-color:var(--line)}
+
+/* ---------- 6. Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+  .modal-card{animation:none}
+  .photo{transform:none!important}
+}
